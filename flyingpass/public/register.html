@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FlyingPass | Register</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="register">
+  <header class="topbar">
+    <a class="brand" href="/">
+      <span class="mark">FP</span>
+      <div>
+        <strong>FlyingPass</strong>
+        <small>New customer account</small>
+      </div>
+    </a>
+    <nav>
+      <a href="/">Dashboard</a>
+      <a href="booking.html">Book</a>
+      <a href="destinations.html">Destinations</a>
+      <a href="login.html">Login</a>
+    </nav>
+    <button id="logoutBtn" class="ghost hidden">Logout</button>
+  </header>
+
+  <main>
+    <section class="dashboard-auth">
+      <div class="auth-showcase auth-register">
+        <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=1100&q=80" alt="Travel planning map and camera">
+        <div class="image-caption">
+          <p class="eyebrow">Customer onboarding</p>
+          <strong>Create your FlyingPass account.</strong>
+          <span>Save your customer profile and receive booking, payment, refund and reminder notifications.</span>
+        </div>
+      </div>
+      <div class="dashboard-panel auth-dashboard-card">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Registration dashboard</p>
+            <h1>Register</h1>
+          </div>
+          <span class="status-pill">Secure profile</span>
+        </div>
+        <form id="registerForm">
+          <label>Full name <input name="name" placeholder="Enter your full name" autocomplete="name" required></label>
+          <label>Email or mobile <input name="contact" placeholder="name@example.com or mobile number" autocomplete="username" required></label>
+          <label>Password <input name="password" placeholder="Create at least 6 characters" type="password" autocomplete="new-password" minlength="6" required></label>
+          <button class="primary wide-action" type="submit">Create account</button>
+        </form>
+        <div class="auth-metrics">
+          <span><strong>01</strong> Profile</span>
+          <span><strong>02</strong> Login</span>
+          <span><strong>03</strong> Book</span>
+        </div>
+        <p class="muted">Already registered? <a class="text-link" href="login.html">Login to FlyingPass</a></p>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

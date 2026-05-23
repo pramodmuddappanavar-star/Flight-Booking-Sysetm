@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FlyingPass | Destinations</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="destinations">
+  <header class="topbar">
+    <a class="brand" href="/">
+      <span class="mark">FP</span>
+      <div>
+        <strong>FlyingPass</strong>
+        <small>Destinations and airport directory</small>
+      </div>
+    </a>
+    <nav>
+      <a href="/">Dashboard</a>
+      <a href="booking.html">Book</a>
+      <a href="login.html">Login</a>
+      <a href="register.html">Register</a>
+    </nav>
+    <button id="logoutBtn" class="ghost hidden">Logout</button>
+  </header>
+
+  <main>
+    <section class="page-title visual-title destination-title">
+      <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=1500&q=80" alt="Map, passport and travel planning items">
+      <div>
+        <p class="eyebrow">Recommendations</p>
+        <h1>Famous places and global airports.</h1>
+        <p>Explore travel ideas, country airports and route options before booking.</p>
+      </div>
+    </section>
+
+    <section id="destinations" class="destination-dashboard">
+      <div class="section-head dashboard-section-head">
+        <div>
+          <h2>Popular Cities, Places and Airports</h2>
+          <p class="muted">Search by city, country, airport code or travel theme.</p>
+        </div>
+        <input id="filterInput" placeholder="Search destination">
+      </div>
+      <datalist id="destinationList"></datalist>
+      <div id="cards" class="cards"></div>
+    </section>
+
+    <section class="airport-directory destination-dashboard">
+      <div class="section-head dashboard-section-head">
+        <div>
+          <p class="eyebrow">Airport directory</p>
+          <h2>Countries and main airports</h2>
+        </div>
+        <input id="airportFilterInput" placeholder="Search country, city, airport, code">
+      </div>
+      <div id="airportDirectory" class="directory-grid"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

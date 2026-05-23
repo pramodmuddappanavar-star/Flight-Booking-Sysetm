@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FlyingPass | Booking</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="booking">
+  <header class="topbar">
+    <a class="brand" href="/">
+      <span class="mark">FP</span>
+      <div>
+        <strong>FlyingPass</strong>
+        <small>Book flights</small>
+      </div>
+    </a>
+    <nav>
+      <a href="/">Dashboard</a>
+      <a href="destinations.html">Destinations</a>
+      <a href="login.html">Login</a>
+      <a href="register.html">Register</a>
+    </nav>
+    <button id="logoutBtn" class="ghost hidden">Logout</button>
+  </header>
+
+  <main>
+    <section class="page-title visual-title booking-title">
+      <img src="https://images.unsplash.com/photo-1529074963764-98f45c47344b?auto=format&fit=crop&w=1500&q=80" alt="Airplane wing above clouds">
+      <div>
+        <p class="eyebrow">Booking page</p>
+        <h1>Search airports and confirm a flight.</h1>
+        <p>Choose routes from Indian cities, global airports and famous destination hubs.</p>
+      </div>
+    </section>
+
+    <section class="booking-dashboard">
+      <div class="search-card flight-search-panel">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Route console</p>
+            <h2>Book a Flight</h2>
+          </div>
+          <span class="status-pill">Fare estimator</span>
+        </div>
+        <div class="booking-steps" aria-label="Booking steps">
+          <span class="active">Route</span>
+          <span>Date</span>
+          <span>Passengers</span>
+          <span>Payment</span>
+          <span>Confirm</span>
+        </div>
+        <div class="route-grid">
+          <label>From <input id="fromInput" list="destinationList" placeholder="Delhi, Mumbai, London Heathrow"></label>
+          <label>To <input id="toInput" list="destinationList" placeholder="Singapore, Dubai, Nairobi"></label>
+          <label>Date <input id="dateInput" type="date"></label>
+          <label>Passengers <input id="passengerInput" type="number" min="1" max="9" value="1"></label>
+        </div>
+        <div class="payment-box" aria-label="Payment method">
+          <label>Payment method
+            <select id="paymentMethod">
+              <option value="UPI">UPI</option>
+              <option value="Net Banking">Net Banking</option>
+            </select>
+          </label>
+          <label id="paymentDetailLabel">UPI ID
+            <input id="paymentDetail" placeholder="name@upi">
+          </label>
+        </div>
+        <datalist id="destinationList"></datalist>
+        <div class="fare-line">
+          <strong id="fareText">Estimated fare: choose route</strong>
+          <button id="bookBtn" class="primary">Confirm booking</button>
+        </div>
+      </div>
+      <aside class="panel notifications dashboard-side">
+        <p class="eyebrow">Travel desk</p>
+        <h2>Customer Notifications</h2>
+        <div id="notifications"></div>
+        <div class="notice-actions">
+          <button id="cancelBtn" class="secondary">Request cancellation</button>
+          <button id="refreshNotificationsBtn" class="ghost">Refresh</button>
+        </div>
+      </aside>
+    </section>
+
+    <section class="booking-insights" aria-label="Booking support">
+      <article>
+        <span>INR</span>
+        <strong>Smart fare estimate</strong>
+        <p>Fare updates as route and passenger count change.</p>
+      </article>
+      <article>
+        <span>ID</span>
+        <strong>Booking reference</strong>
+        <p>Every confirmed trip creates a reference and notification.</p>
+      </article>
+      <article>
+        <span>AL</span>
+        <strong>Alerts timeline</strong>
+        <p>Payment, reminder, gate and cancellation messages stay together.</p>
+      </article>
+      <article>
+        <span>UPI</span>
+        <strong>UPI or net banking</strong>
+        <p>Choose a payment method while confirming your booking.</p>
+      </article>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

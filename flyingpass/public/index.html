@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FlyingPass | Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="dashboard">
+  <header class="topbar">
+    <a class="brand" href="/">
+      <span class="mark">FP</span>
+      <div>
+        <strong>FlyingPass</strong>
+        <small>Customer dashboard</small>
+      </div>
+    </a>
+    <nav>
+      <a href="/">Dashboard</a>
+      <a href="booking.html">Book</a>
+      <a href="destinations.html">Destinations</a>
+      <a href="login.html">Login</a>
+      <a href="register.html">Register</a>
+    </nav>
+    <button id="logoutBtn" class="ghost hidden">Logout</button>
+  </header>
+
+  <main>
+    <section class="hero hero-with-image dashboard-hero">
+      <div class="hero-media" aria-hidden="true">
+        <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1600&q=80" alt="">
+      </div>
+      <div class="hero-copy">
+        <p class="eyebrow">FlyingPass dashboard</p>
+        <h1>Plan, book and track your journey in one place.</h1>
+        <p>Use the dashboard to start a booking, check customer notifications, browse famous places and search airports across countries.</p>
+        <div class="hero-actions">
+          <a class="primary" href="booking.html">Start booking</a>
+          <a class="secondary" href="destinations.html">Explore places</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="dashboard-stats" aria-label="Dashboard highlights">
+      <article><span>190+</span><strong>Country airport options</strong></article>
+      <article><span>120+</span><strong>Curated destination cards</strong></article>
+      <article><span>5</span><strong>Customer alert types</strong></article>
+      <article><span>24/7</span><strong>Local booking console</strong></article>
+    </section>
+
+    <section class="dashboard-grid">
+      <div class="search-card dashboard-booking">
+        <p class="eyebrow">Quick booking</p>
+        <h2>Search a route</h2>
+        <div class="route-grid">
+          <label>From <input id="fromInput" list="destinationList" placeholder="Delhi, Mumbai, London Heathrow"></label>
+          <label>To <input id="toInput" list="destinationList" placeholder="Singapore, Dubai, Tokyo"></label>
+          <label>Date <input id="dateInput" type="date"></label>
+          <label>Passengers <input id="passengerInput" type="number" min="1" max="9" value="1"></label>
+        </div>
+        <div class="payment-box" aria-label="Payment method">
+          <label>Payment method
+            <select id="paymentMethod">
+              <option value="UPI">UPI</option>
+              <option value="Net Banking">Net Banking</option>
+            </select>
+          </label>
+          <label id="paymentDetailLabel">UPI ID
+            <input id="paymentDetail" placeholder="name@upi">
+          </label>
+        </div>
+        <datalist id="destinationList"></datalist>
+        <div class="fare-line">
+          <strong id="fareText">Estimated fare: choose route</strong>
+          <button id="bookBtn" class="primary">Confirm booking</button>
+        </div>
+      </div>
+
+      <aside class="panel notifications dashboard-notifications">
+        <h2>Customer Notifications</h2>
+        <div id="notifications"></div>
+        <div class="notice-actions">
+          <button id="refreshNotificationsBtn" class="secondary">Refresh</button>
+          <button id="sampleAlertBtn" class="ghost">Preview alerts</button>
+        </div>
+      </aside>
+
+      <div class="panel dashboard-recommendations">
+        <p class="eyebrow">Popular recommendations</p>
+        <h2>Famous places travellers search first</h2>
+        <div id="recommendations" class="recommendation-list"></div>
+      </div>
+    </section>
+
+    <section class="home-gallery" aria-label="Featured travel images">
+      <article>
+        <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80" alt="Mountain landscape">
+        <strong>Hill breaks</strong>
+      </article>
+      <article>
+        <img src="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=900&q=80" alt="Beach destination">
+        <strong>Beach holidays</strong>
+      </article>
+      <article>
+        <img src="https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=900&q=80" alt="Taj Mahal">
+        <strong>Heritage trips</strong>
+      </article>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
